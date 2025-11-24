@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Delhi | The Heart of India</title>
+    <!-- Tailwind CSS for Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Markdown Parser for AI Responses -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fdfaf6; /* Warm off-white */
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1587474260584-136574528ed5?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        /* Scrollbar custom styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #eab308; /* Yellow-500 */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ca8a04;
+        }
+        /* Markdown Styles for AI Output */
+        .prose h3 { font-size: 1.25rem; font-weight: 700; color: #ea580c; margin-top: 1em; margin-bottom: 0.5em; }
+        .prose ul { list-style-type: disc; padding-left: 1.5em; margin-bottom: 1em; }
+        .prose strong { color: #1f2937; font-weight: 600; }
+        
+        /* Loading Animation */
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 3px solid #ea580c;
+            width: 24px;
+            height: 24px;
+            -webkit-animation: spin 1s linear infinite; /* Safari */
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .playing-audio {
+            animation: pulse-orange 2s infinite;
+        }
+        @keyframes pulse-orange {
+            0% { box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(234, 88, 12, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(234, 88, 12, 0); }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full z-20 top-0 start-0 border-b border-gray-200">
+        <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="#" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <div class="w-10 h-10 bg-yellow-500 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                    <i class="fas fa-archway"></i>
+                </div>
+                <span class="self-center text-2xl font-semibold whitespace-nowrap text-orange-600">Delhi<span class="text-gray-700">Tourism</span></span>
+            </a>
+            <div class="hidden w-full md:block md:w-auto" id="navbar-default">
+                <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-gray-50 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-white">
+                    <li><a href="#" class="block py-2 px-3 text-white bg-orange-600 rounded md:bg-transparent md:text-orange-600 md:p-0" aria-current="page">Home</a></li>
+                    <li><a href="#spots" class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-orange-600 md:p-0">Attractions</a></li>
+                    <li><a href="#planner" class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-orange-600 md:p-0">Plan Trip ✨</a></li>
+                    <li><a href="#contact" class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-orange-600 md:p-0">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg h-screen flex items-center justify-center text-center px-4">
+        <div class="text-white max-w-3xl">
+            <h1 class="mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl lg:text-6xl">Discover the Soul of India</h1>
+            <p class="mb-8 text-lg font-normal text-gray-200 lg:text-xl sm:px-16 lg:px-48">From ancient Mughal forts to modern temples, explore the timeless beauty of New Delhi.</p>
+            <div class="flex flex-col space-y-4 sm:flex-row sm:justify-center sm:space-y-0">
+                <a href="#spots" class="inline-flex justify-center items-center py-3 px-5 text-base font-medium text-center text-white rounded-lg bg-orange-600 hover:bg-orange-700 focus:ring-4 focus:ring-orange-300 dark:focus:ring-orange-900 transition duration-300">
+                    Start Exploring
+                    <svg class="w-3.5 h-3.5 ms-2 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search & Filter Section -->
+    <section id="spots" class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Top Tourist Spots</h2>
+                <p class="text-gray-600">Filter by category to find your perfect destination.</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="flex flex-wrap justify-center gap-4 mb-10" id="filter-container">
+                <button onclick="filterSpots('all')" class="filter-btn active px-5 py-2 rounded-full border border-orange-600 bg-orange-600 text-white hover:bg-orange-700 transition">All</button>
+                <button onclick="filterSpots('historical')" class="filter-btn px-5 py-2 rounded-full border border-gray-300 text-gray-700 hover:border-orange-600 hover:text-orange-600 transition">Historical</button>
+                <button onclick="filterSpots('religious')" class="filter-btn px-5 py-2 rounded-full border border-gray-300 text-gray-700 hover:border-orange-600 hover:text-orange-600 transition">Religious</button>
+                <button onclick="filterSpots('nature')" class="filter-btn px-5 py-2 rounded-full border border-gray-300 text-gray-700 hover:border-orange-600 hover:text-orange-600 transition">Nature</button>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="max-w-md mx-auto mb-10">
+                <div class="relative">
+                    <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                        <svg class="w-4 h-4 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
+                        </svg>
+                    </div>
+                    <input type="text" id="search-input" onkeyup="searchSpots()" class="block w-full p-4 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-orange-500 focus:border-orange-500" placeholder="Search Red Fort, India Gate..." required />
+                </div>
+            </div>
+
+            <!-- Spots Grid -->
+            <div id="spots-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Cards will be injected here by JavaScript ("Jawa") -->
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Trip Planner Section -->
+    <section id="planner" class="py-16 bg-orange-50 relative overflow-hidden">
+        <!-- Decorative elements -->
+        <div class="absolute top-0 right-0 -mt-10 -mr-10 w-64 h-64 bg-yellow-200 rounded-full opacity-50 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -mb-10 -ml-10 w-64 h-64 bg-orange-200 rounded-full opacity-50 blur-3xl"></div>
+
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-10">
+                <span class="bg-white text-orange-600 text-sm font-bold px-3 py-1 rounded-full shadow-sm mb-2 inline-block border border-orange-100">
+                    <i class="fas fa-magic mr-1"></i> Powered by Gemini
+                </span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">AI Trip Planner</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Tell us your interests and available time, and our AI will craft the perfect itinerary for you instantly.</p>
+            </div>
+
+            <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl p-6 md:p-8 border border-orange-100">
+                <div class="mb-6">
+                    <label for="trip-input" class="block mb-2 text-sm font-medium text-gray-700">What kind of trip are you looking for?</label>
+                    <textarea id="trip-input" rows="3" class="block p-4 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-orange-500 focus:border-orange-500" placeholder="e.g., I have one day in Delhi, I love historical forts and spicy street food."></textarea>
+                </div>
+                
+                <div class="flex justify-end">
+                    <button onclick="generateTrip()" id="generate-btn" class="text-white bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 focus:ring-4 focus:ring-orange-300 font-medium rounded-lg text-sm px-6 py-3 text-center transition-all shadow-lg hover:shadow-orange-500/30 flex items-center">
+                        <i class="fas fa-sparkles mr-2"></i>
+                        <span>Plan My Trip</span>
+                    </button>
+                </div>
+
+                <!-- AI Result Area -->
+                <div id="ai-result-container" class="hidden mt-8 border-t border-gray-100 pt-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 mr-3">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800">Your Custom Itinerary</h3>
+                    </div>
+                    <div id="ai-result-content" class="prose prose-orange max-w-none text-gray-600 text-sm md:text-base bg-gray-50 p-5 rounded-xl border border-gray-200">
+                        <!-- Content will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Details -->
+    <div id="details-modal" class="fixed inset-0 z-50 hidden w-full h-full overflow-x-hidden overflow-y-auto bg-black bg-opacity-50 backdrop-blur-sm flex justify-center items-center opacity-0 transition-opacity duration-300">
+        <div class="relative w-full max-w-2xl max-h-[90vh] m-4">
+            <!-- Modal content -->
+            <div class="relative bg-white rounded-2xl shadow-2xl overflow-hidden transform transition-all scale-95" id="modal-content">
+                <!-- Header -->
+                <div class="relative h-64">
+                    <img id="modal-img" src="" alt="Detail Image" class="w-full h-full object-cover">
+                    <div class="absolute top-0 right-0 p-4">
+                        <button onclick="closeModal()" class="text-white bg-black bg-opacity-50 hover:bg-opacity-75 rounded-full p-2 focus:outline-none">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        </button>
+                    </div>
+                    <div class="absolute bottom-0 left-0 p-6 bg-gradient-to-t from-black to-transparent w-full flex justify-between items-end">
+                        <div>
+                            <h3 id="modal-title" class="text-3xl font-bold text-white"></h3>
+                            <span id="modal-category" class="bg-yellow-500 text-white text-xs font-bold px-2 py-1 rounded ml-2 align-middle hidden"></span>
+                        </div>
+                        <button id="audio-guide-btn" onclick="playAudioGuide()" class="bg-white text-orange-600 hover:bg-orange-50 font-bold py-2 px-4 rounded-full shadow-lg transition-all transform hover:scale-105 flex items-center text-sm mb-1">
+                            <i class="fas fa-headphones-alt mr-2"></i>
+                            <span id="audio-btn-text">Audio Guide ✨</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Body -->
+                <div class="p-6 space-y-4">
+                    <p id="modal-desc" class="text-gray-600 text-base leading-relaxed"></p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                        <div class="bg-orange-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-orange-800 mb-2"><i class="fas fa-clock mr-2"></i>Timings</h4>
+                            <p id="modal-timing" class="text-sm text-gray-700"></p>
+                        </div>
+                        <div class="bg-orange-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-orange-800 mb-2"><i class="fas fa-ticket-alt mr-2"></i>Entry Fee</h4>
+                            <p id="modal-fee" class="text-sm text-gray-700"></p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-100 p-4 rounded-lg mt-4">
+                         <h4 class="font-bold text-gray-800 mb-2"><i class="fas fa-map-marker-alt mr-2"></i>Location</h4>
+                         <p id="modal-location" class="text-sm text-gray-700"></p>
+                    </div>
+
+                    <div class="mt-6 text-right">
+                        <button onclick="closeModal()" class="text-white bg-orange-600 hover:bg-orange-700 focus:ring-4 focus:outline-none focus:ring-orange-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex justify-center space-x-6 mb-4">
+                <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="text-gray-400 text-sm">&copy; 2025 Delhi Tourism Initiative. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Javascript ("Jawa") Section -->
+    <script>
+        // --- API Configuration ---
+        const apiKey = ""; // Provided by runtime environment
+        
+        // --- Data for Delhi Tourist Spots ---
+        const spotsData = [
+            {
+                id: 1,
+                name: "India Gate",
+                category: "historical",
+                image: "https://images.unsplash.com/photo-1595260637623-733747a0e6a2?q=80&w=800&auto=format&fit=crop",
+                shortDesc: "A majestic war memorial located astride the Rajpath.",
+                fullDesc: "The India Gate is a war memorial located astride the Rajpath, on the eastern edge of the 'ceremonial axis' of New Delhi, formerly called Kingsway. It stands as a memorial to 70,000 soldiers of the British Indian Army who died in between 1914 and 1921 in the First World War. Designed by Sir Edwin Lutyens, the gate evokes the architectural style of the triumphal arch such as the Arch of Constantine, in Rome, and is often compared to the Arc de Triomphe in Paris.",
+                timings: "Open 24 Hours",
+                fee: "Free",
+                location: "Rajpath, India Gate, New Delhi"
+            },
+            {
+                id: 2,
+                name: "Red Fort (Lal Qila)",
+                category: "historical",
+                image: "https://images.unsplash.com/photo-1585135497273-1a86b09fe70e?q=80&w=800&auto=format&fit=crop",
+                shortDesc: "A historic fort in the city of Delhi that served as the main residence of the Mughal Emperors.",
+                fullDesc: "Commissioned by Shah Jahan in 1638, this massive red sandstone fort was the main residence of the Mughal emperors for nearly 200 years. Every year on India's Independence Day (15 August), the Prime Minister hoists the tricolour flag at the main gate of the fort and delivers a nationally broadcast speech from its ramparts. Its architecture reflects a fusion of Persian, Timurid and Hindu traditions.",
+                timings: "9:30 AM to 4:30 PM (Closed on Mondays)",
+                fee: "₹35 (Indians), ₹500 (Foreigners)",
+                location: "Netaji Subhash Marg, Lal Qila, Chandni Chowk"
+            },
+            {
+                id: 3,
+                name: "Lotus Temple",
+                category: "religious",
+                image: "https://images.unsplash.com/photo-1620412273956-049c263f92b7?q=80&w=800&auto=format&fit=crop",
+                shortDesc: "A Bahá'í House of Worship notable for its flowerlike shape.",
+                fullDesc: "The Lotus Temple, located in Delhi, India, is a Bahá'í House of Worship that was dedicated in December 1986. Notable for its flowerlike shape, it has become a prominent attraction in the city. Like all Bahá'í Houses of Worship, the Lotus Temple is open to all, regardless of religion or any other qualification. The building is composed of 27 free-standing marble-clad 'petals' arranged in clusters of three to form nine sides.",
+                timings: "9:00 AM to 5:30 PM (Closed on Mondays)",
+                fee: "Free",
+                location: "Lotus Temple Rd, Bahapur, Shambhu Dayal Bagh, Kalkaji"
+            },
+            {
+                id: 4,
+                name: "Qutub Minar",
+                category: "historical",
+                image: "https://images.unsplash.com/photo-1545231498-8d18b128d681?q=80&w=800&auto=format&fit=crop",
+                shortDesc: "A minaret and victory tower that forms part of the Qutb complex.",
+                fullDesc: "The Qutub Minar is a minaret and 'victory tower' that forms part of the Qutb complex, a UNESCO World Heritage Site in the Mehrauli area of New Delhi. It is a 73-metre (239.5 feet) tall tapering tower of five storeys, with a 14.3 metres (47 feet) base diameter, reducing to 2.7 metres (9 feet) at the top of the peak. It contains a spiral staircase of 379 steps.",
+                timings: "7:00 AM to 5:00 PM",
+                fee: "₹30 (Indians), ₹500 (Foreigners)",
+                location: "Seth Sarai, Mehrauli, New Delhi"
+            },
+            {
+                id: 5,
+                name: "Akshardham Temple",
+                category: "religious",
+                image: "https://images.unsplash.com/photo-1668019429869-78401018251f?q=80&w=800&auto=format&fit=crop",
+                shortDesc: "A spiritual-cultural campus displays millennia of traditional Hindu culture.",
+                fullDesc: "Swaminarayan Akshardham is a Hindu temple, and spiritual-cultural campus in Delhi, India. The temple displays millennia of traditional and modern Hindu culture, spirituality, and architecture. The complex features an Abhisheka Mandap, Sahaj Anand water show, and a thematic garden. The main monument, at the center of the complex, is 141-foot (43 m) high, 316-foot (96 m) wide and 356-foot (109 m) long.",
+                timings: "10:00 AM to 6:30 PM (Closed on Mondays)",
+                fee: "Complex Entry Free (Exhibitions charged)",
+                location: "Noida Mor, Pandav Nagar, New Delhi"
+            },
+            {
+                id: 6,
+                name: "Lodhi Gardens",
+                category: "nature",
+                image: "https://images.unsplash.com/photo-1597163188927-642a9107071a?q=80&w=800&auto=format&fit=crop",
+                shortDesc: "A city park situated in New Delhi, spread over 90 acres.",
+                fullDesc: "Lodhi Gardens is a city park situated in New Delhi, India. Spread over 90 acres, it contains, Mohammed Shah's Tomb, Tomb of Sikandar Lodi, Shisha Gumbad and Bara Gumbad, architectural works of the 15th century by Lodhis. It is a favorite spot for morning walks for Delhiites. The gardens are kept very clean and are a perfect spot for photography and picnics.",
+                timings: "6:00 AM to 8:00 PM",
+                fee: "Free",
+                location: "Lodhi Rd, Lodhi Gardens, Lodhi Estate"
+            },
+            {
+                id: 7,
+                name: "Humayun's Tomb",
+                category: "historical",
+                image: "https://images.unsplash.com/photo-1588597576958-a6d535d949bc?q=80&w=800&auto=format&fit=crop",
+                shortDesc: "The tomb of the Mughal Emperor Humayun.",
+                fullDesc: "Humayun's tomb is the tomb of the Mughal Emperor Humayun in Delhi, India. The tomb was commissioned by Humayun's first wife and chief consort, Empress Bega Begum, in 1569-70, and designed by Mirak Mirza Ghiyas and his son, Sayyid Muhammad, Persian architects chosen by her. It was the first garden-tomb on the Indian subcontinent and is located in Nizamuddin East, Delhi, India, close to the Dina-panah Citadel.",
+                timings: "6:00 AM to 6:00 PM",
+                fee: "₹30 (Indians), ₹500 (Foreigners)",
+                location: "Mathura Road, Nizamuddin East"
+            },
+            {
+                id: 8,
+                name: "Agrasen ki Baoli",
+                category: "historical",
+                image: "https://images.unsplash.com/photo-1705861144419-d3c40e3e2d21?q=80&w=800&auto=format&fit=crop",
+                shortDesc: "An ancient stepwell located in the heart of New Delhi.",
+                fullDesc: "Agrasen ki Baoli, designated a protected monument by the Archaeological Survey of India (ASI), is a 60-meter long and 15-meter wide historical step well on Hailey Road, near Connaught Place. It is believed to have been originally built by the legendary king Agrasen, and rebuilt in the 14th century by the Agrawal community which traces its origin to Maharaja Agrasen.",
+                timings: "9:00 AM to 5:30 PM",
+                fee: "Free",
+                location: "Hailey Road, Near Diwan Chand Imaging Centre, KG Marg"
+            },
+            {
+                id: 9,
+                name: "Jama Masjid",
+                category: "religious",
+                image: "https://images.unsplash.com/photo-1585644198798-8b38689cb3df?q=80&w=800&auto=format&fit=crop",
+                shortDesc: "One of the largest mosques in India.",
+                fullDesc: "The Masjid-i Jehan-Numa, commonly known as the Jama Masjid of Delhi, is one of the largest mosques in India. It was built by the Mughal Emperor Shah Jahan between 1650 and 1656 at a cost of one million rupees. The courtyard can accommodate 25,000 worshippers. It has three great gates, four towers and two 40 m high minarets constructed of strips of red sandstone and white marble.",
+                timings: "7:00 AM - 12:00 PM, 1:30 PM - 6:30 PM",
+                fee: "Free (Camera charges apply)",
+                location: "Jama Masjid Rd, Jama Masjid, Chandni Chowk"
+            }
+        ];
+
+        // --- UI Rendering Logic ---
+        const gridContainer = document.getElementById('spots-grid');
+
+        function renderSpots(data) {
+            gridContainer.innerHTML = '';
+            if (data.length === 0) {
+                gridContainer.innerHTML = '<p class="text-center col-span-full text-gray-500">No spots found.</p>';
+                return;
+            }
+
+            data.forEach(spot => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-xl shadow-lg overflow-hidden card-hover transition-all duration-300 border border-gray-100 flex flex-col h-full';
+                
+                card.innerHTML = `
+                    <div class="h-48 overflow-hidden relative group">
+                        <img src="${spot.image}" alt="${spot.name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute top-2 right-2 bg-white/90 backdrop-blur-sm px-2 py-1 rounded text-xs font-bold text-orange-600 uppercase tracking-wide">
+                            ${spot.category}
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">${spot.name}</h3>
+                        <p class="text-gray-600 text-sm mb-4 flex-grow">${spot.shortDesc}</p>
+                        <button onclick="openModal(${spot.id})" class="mt-auto w-full py-2 px-4 bg-transparent border-2 border-orange-600 text-orange-600 font-semibold rounded-lg hover:bg-orange-600 hover:text-white transition-colors duration-300">
+                            View Details
+                        </button>
+                    </div>
+                `;
+                gridContainer.appendChild(card);
+            });
+        }
+
+        renderSpots(spotsData);
+
+        function filterSpots(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                if (btn.innerText.toLowerCase() === category || (category === 'all' && btn.innerText === 'All')) {
+                    btn.classList.add('bg-orange-600', 'text-white', 'border-orange-600');
+                    btn.classList.remove('text-gray-700', 'border-gray-300');
+                } else {
+                    btn.classList.remove('bg-orange-600', 'text-white', 'border-orange-600');
+                    btn.classList.add('text-gray-700', 'border-gray-300');
+                }
+            });
+
+            if (category === 'all') {
+                renderSpots(spotsData);
+            } else {
+                const filtered = spotsData.filter(spot => spot.category === category);
+                renderSpots(filtered);
+            }
+        }
+
+        function searchSpots() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const filtered = spotsData.filter(spot => 
+                spot.name.toLowerCase().includes(query) || 
+                spot.shortDesc.toLowerCase().includes(query)
+            );
+            renderSpots(filtered);
+        }
+
+        // --- Modal & Audio Logic ---
+        const modal = document.getElementById('details-modal');
+        const modalContent = document.getElementById('modal-content');
+        let currentAudio = null;
+
+        function openModal(id) {
+            const spot = spotsData.find(s => s.id === id);
+            if (!spot) return;
+
+            document.getElementById('modal-title').innerText = spot.name;
+            document.getElementById('modal-desc').innerText = spot.fullDesc;
+            document.getElementById('modal-timing').innerText = spot.timings;
+            document.getElementById('modal-fee').innerText = spot.fee;
+            document.getElementById('modal-location').innerText = spot.location;
+            document.getElementById('modal-img').src = spot.image;
+            
+            // Store text for TTS
+            document.getElementById('audio-guide-btn').setAttribute('data-text', spot.fullDesc);
+            resetAudioButton();
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            // Stop audio if playing
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+            }
+            
+            modal.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // --- Gemini API: Helper Functions ---
+        
+        async function callGeminiAPI(url, payload) {
+            let attempt = 0;
+            const maxRetries = 3;
+            const delays = [1000, 2000, 4000];
+
+            while (attempt < maxRetries) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(API call failed with status ${response.status});
+                    }
+
+                    return await response.json();
+                } catch (error) {
+                    attempt++;
+                    console.warn(Attempt ${attempt} failed:, error);
+                    if (attempt >= maxRetries) throw error;
+                    await new Promise(r => setTimeout(r, delays[attempt - 1]));
+                }
+            }
+        }
+
+        // Convert PCM16 base64 to Audio WAV Blob
+        function pcmToWav(base64Pcm, sampleRate = 24000) {
+            const binaryString = atob(base64Pcm);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            
+            // WAV Header Construction
+            const buffer = new ArrayBuffer(44 + bytes.length);
+            const view = new DataView(buffer);
+
+            // RIFF identifier
+            writeString(view, 0, 'RIFF');
+            // file length
+            view.setUint32(4, 36 + bytes.length, true);
+            // RIFF type
+            writeString(view, 8, 'WAVE');
+            // format chunk identifier
+            writeString(view, 12, 'fmt ');
+            // format chunk length
+            view.setUint32(16, 16, true);
+            // sample format (raw)
+            view.setUint16(20, 1, true);
+            // channel count (mono)
+            view.setUint16(22, 1, true);
+            // sample rate
+            view.setUint32(24, sampleRate, true);
+            // byte rate (sampleRate * blockAlign)
+            view.setUint32(28, sampleRate * 2, true);
+            // block align (channel count * bytes per sample)
+            view.setUint16(32, 2, true);
+            // bits per sample
+            view.setUint16(34, 16, true);
+            // data chunk identifier
+            writeString(view, 36, 'data');
+            // data chunk length
+            view.setUint32(40, bytes.length, true);
+
+            // Write PCM samples
+            const pcmData = new Uint8Array(buffer, 44);
+            pcmData.set(bytes);
+
+            return new Blob([buffer], { type: 'audio/wav' });
+        }
+
+        function writeString(view, offset, string) {
+            for (let i = 0; i < string.length; i++) {
+                view.setUint8(offset + i, string.charCodeAt(i));
+            }
+        }
+
+        // --- Feature 1: AI Trip Planner ---
+
+        async function generateTrip() {
+            const input = document.getElementById('trip-input').value;
+            const btn = document.getElementById('generate-btn');
+            const resultContainer = document.getElementById('ai-result-container');
+            const resultContent = document.getElementById('ai-result-content');
+
+            if (!input.trim()) {
+                alert("Please enter your trip details first!");
+                return;
+            }
+
+            // UI Loading State
+            const originalBtnText = btn.innerHTML;
+            btn.innerHTML = <div class="loader mr-2"></div> Planning...;
+            btn.disabled = true;
+
+            try {
+                const prompt = `You are an expert local guide for Delhi, India. Create a concise, exciting itinerary based on this user request: "${input}".
+                
+                Format the response in Markdown:
+                - Use bold headings for time slots (e.g., *Morning, **Afternoon*).
+                - Keep descriptions short and punchy.
+                - Suggest authentic local food spots if relevant.
+                - Add emojis to make it fun.
+                - Be practical about travel times in Delhi traffic.`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: prompt }] }],
+                    systemInstruction: { parts: [{ text: "You are a helpful Delhi tourism assistant." }] }
+                };
+
+                const data = await callGeminiAPI(
+                    https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey},
+                    payload
+                );
+
+                const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+                
+                if (text) {
+                    resultContainer.classList.remove('hidden');
+                    // Parse Markdown to HTML (using marked.js)
+                    resultContent.innerHTML = marked.parse(text);
+                } else {
+                    alert("Sorry, I couldn't generate a trip plan right now.");
+                }
+
+            } catch (error) {
+                console.error(error);
+                alert("Something went wrong connecting to the AI guide. Please try again.");
+            } finally {
+                btn.innerHTML = originalBtnText;
+                btn.disabled = false;
+            }
+        }
+
+        // --- Feature 2: Audio Guide (TTS) ---
+
+        async function playAudioGuide() {
+            const btn = document.getElementById('audio-guide-btn');
+            const btnText = document.getElementById('audio-btn-text');
+            const textToSpeak = btn.getAttribute('data-text');
+
+            if (currentAudio) {
+                // If audio is playing, stop it
+                currentAudio.pause();
+                currentAudio = null;
+                resetAudioButton();
+                return;
+            }
+
+            if (!textToSpeak) return;
+
+            // UI Loading State
+            const originalText = btnText.innerText;
+            btnText.innerText = "Loading Audio...";
+            btn.classList.add('opacity-75');
+
+            try {
+                const payload = {
+                    contents: [{ parts: [{ text: textToSpeak }] }],
+                    generationConfig: {
+                        responseModalities: ["AUDIO"],
+                        speechConfig: {
+                            voiceConfig: {
+                                prebuiltVoiceConfig: { voiceName: "Kore" }
+                            }
+                        }
+                    },
+                    model: "gemini-2.5-flash-preview-tts"
+                };
+
+                const data = await callGeminiAPI(
+                    https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey},
+                    payload
+                );
+
+                const audioData = data.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+                
+                if (audioData) {
+                    const wavBlob = pcmToWav(audioData.data, 24000); // Gemini TTS defaults to 24kHz usually
+                    const audioUrl = URL.createObjectURL(wavBlob);
+                    
+                    currentAudio = new Audio(audioUrl);
+                    
+                    currentAudio.onended = () => {
+                        resetAudioButton();
+                        currentAudio = null;
+                    };
+
+                    currentAudio.play();
+                    
+                    // Update UI to "Playing" state
+                    btnText.innerText = "Stop Audio";
+                    btn.classList.add('playing-audio', 'bg-orange-100');
+                    btn.classList.remove('bg-white', 'opacity-75');
+                }
+
+            } catch (error) {
+                console.error(error);
+                alert("Could not load audio guide. Please try again.");
+                resetAudioButton();
+            }
+        }
+
+        function resetAudioButton() {
+            const btn = document.getElementById('audio-guide-btn');
+            const btnText = document.getElementById('audio-btn-text');
+            btnText.innerText = "Audio Guide ✨";
+            btn.classList.remove('playing-audio', 'bg-orange-100', 'opacity-75');
+            btn.classList.add('bg-white');
+        }
+
+    </script>
+</body>
+</html>
